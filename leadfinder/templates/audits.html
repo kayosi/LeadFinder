@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block subtitle %}Real, measured checks of each prospect's website. Missing data is never treated as a poor result.{% endblock %}
+{% block actions %}<button class="btn primary" id="runUnaudited">Audit unaudited sites</button>{% endblock %}
+{% block body %}
+<div id="jobBox" class="card" hidden aria-live="polite" style="margin-bottom:16px"></div>
+<div id="presence" class="grid kpis" style="margin-bottom:16px"></div>
+<section class="card flush">
+  <div class="toolbar"><div class="field"><label for="a-cls">Classification</label><select id="a-cls"><option value="">All audits</option></select></div>
+    <label class="check"><input type="checkbox" id="a-psi"> Include PageSpeed Insights (uses API quota)</label></div>
+  <div id="auditArea">{# JS #}</div><div class="pager" id="pager"></div></section>
+{% endblock %}

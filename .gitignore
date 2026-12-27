@@ -19,3 +19,10 @@ venv/
 
 # Logs
 *.log
+
+# Added by refactor
+.env.*
+!.env.example
+*.db
+.pytest_cache/
+instance/

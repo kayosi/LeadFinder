@@ -1,0 +1,6 @@
+Flask>=3.0,<4
+requests>=2.31
+SQLAlchemy>=2.0,<2.2
+alembic>=1.13
+python-dotenv>=1.0
+openpyxl>=3.1

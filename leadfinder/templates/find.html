@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block subtitle %}Search a discovery provider by category and location. Results are de-duplicated against your existing leads.{% endblock %}
+{% block body %}
+<div id="keyWarn"></div>
+<section class="card" id="reviewCard" hidden aria-live="polite" style="margin-bottom:16px"></section>
+<div class="grid" style="grid-template-columns:minmax(0,1.3fr) minmax(300px,1fr);align-items:start" id="findGrid">
+<form class="card" id="searchForm" novalidate>
+  <h2>Search</h2>
+  <div class="form-grid">
+    <div class="field"><label for="provider">Provider</label><select id="provider"></select><span class="hint" id="provNote"></span></div>
+    <div class="field"><label for="industry">Industry</label><select id="industry"><option value="">Any / custom</option></select></div>
+  </div>
+  <div class="field"><label for="catInput">Business categories</label>
+    <div class="row" style="flex-wrap:nowrap"><input id="catInput" type="text" list="catList" placeholder="e.g. plumber — press Enter to add" aria-describedby="catHint">
+      <button type="button" class="btn" id="catAdd">Add</button></div>
+    <datalist id="catList"></datalist>
+    <span class="hint" id="catHint">Pick an industry for suggestions, or type any category. Each category is searched in every location.</span>
+    <div class="chips" id="catChips" aria-live="polite"></div><span class="err" id="err-categories"></span></div>
+  <h3>Location</h3>
+  <div class="form-grid">
+    <div class="field"><label for="country">Country</label><select id="country"><option value="">Any</option></select></div>
+    <div class="field"><label for="countryCode">Country code <span class="muted">(optional)</span></label><input id="countryCode" type="text" maxlength="2" placeholder="e.g. KE" autocomplete="off"><span class="hint">Biases results to a country. Filled in automatically for listed countries.</span></div>
+    <div class="field"><label for="region">Region / state / province</label><input id="region" type="text" placeholder="e.g. Nairobi County"></div>
+  </div>
+  <div class="field"><label for="cityInput">Cities</label>
+    <div class="row" style="flex-wrap:nowrap"><input id="cityInput" type="text" placeholder="e.g. Mombasa — press Enter to add"><button type="button" class="btn" id="cityAdd">Add</button></div>
+    <div class="chips" id="cityChips"></div></div>
+  <div class="field"><label for="customInput">Custom locations</label>
+    <div class="row" style="flex-wrap:nowrap"><input id="customInput" type="text" placeholder="e.g. Westlands, Nairobi — press Enter to add"><button type="button" class="btn" id="customAdd">Add</button></div>
+    <div class="chips" id="customChips"></div></div>
+  <span class="err" id="err-location"></span>
+  <details style="margin-bottom:12px"><summary>Radius search (optional)</summary>
+    <div class="form-grid" style="margin-top:10px">
+      <div class="field"><label for="lat">Latitude</label><input id="lat" type="number" step="any" min="-90" max="90" placeholder="-1.2864"></div>
+      <div class="field"><label for="lng">Longitude</label><input id="lng" type="number" step="any" min="-180" max="180" placeholder="36.8172"></div>
+      <div class="field"><label for="radius">Radius (metres, max 50,000)</label><input id="radius" type="number" min="100" max="50000" step="100" placeholder="5000"><span class="err" id="err-radius_m"></span></div>
+    </div><p class="hint muted small">The radius biases results towards that centre point. It requires latitude and longitude.</p></details>
+  <h3>Filters</h3>
+  <div class="form-grid">
+    <div class="field"><label for="keywords">Keywords</label><input id="keywords" type="text" placeholder="e.g. emergency, 24 hour"></div>
+    <div class="field"><label for="websiteFilter">Website availability</label><select id="websiteFilter"></select><span class="hint">Only businesses matching this are saved.</span></div>
+    <div class="field"><label for="bizStatus">Business status</label><select id="bizStatus"></select></div>
+    <div class="field"><label for="campaign">Add new leads to campaign</label><select id="campaign"><option value="">None</option></select></div>
+  </div>
+  <h3>Limits</h3>
+  <div class="form-grid">
+    <div class="field"><label for="maxReq">Max API requests</label><input id="maxReq" type="number" min="1" max="5000" value="100"></div>
+    <div class="field" style="justify-content:flex-end"><label class="check"><input id="force" type="checkbox"> Re-run searches already done</label></div>
+  </div>
+  <div id="estimate" class="card" style="background:var(--surface-2);box-shadow:none;margin-bottom:12px" aria-live="polite">Add a category and a location to see an estimate.</div>
+  <div id="formError" class="error-box" hidden role="alert"></div>
+  <div class="actions"><button class="btn primary" id="goBtn" type="submit">Find leads</button><button type="button" class="btn" id="resetBtn">Reset</button></div>
+</form>
+<div class="grid">
+  <section class="card" id="jobCard" hidden aria-live="polite"><h2>Current search</h2><div id="jobBody"></div></section>
+  <section class="card flush"><div style="padding:16px 16px 0"><h2>Search history</h2></div><div id="history">Loading…</div></section>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block subtitle %}Computed from your stored leads, campaigns, follow-ups and activity. Nothing here is estimated or sample data.{% endblock %}
+{% block actions %}<button class="btn" id="printBtn" type="button">Print / save as PDF</button>{% endblock %}
+{% block body %}
+<form class="card toolbar" id="rangeForm" aria-label="Date range" style="margin-bottom:16px">
+  <div class="field"><label for="preset">Period</label><select id="preset">
+    <option value="all">All time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="ytd">Year to date</option><option value="custom">Custom range…</option></select></div>
+  <div class="field"><label for="from">From</label><input id="from" type="date"></div>
+  <div class="field"><label for="to">To</label><input id="to" type="date"></div>
+  <button class="btn primary" type="submit">Apply</button>
+  <span class="muted small" id="rangeNote" aria-live="polite"></span>
+</form>
+<div id="anArea">{# JS #}</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ title }} · LeadFinder</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body data-page="{{ active }}">
+<a class="skip" href="#main">Skip to content</a>
+<div class="topbar">
+  <button class="btn sm" id="menuBtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰ Menu</button>
+  <strong>LeadFinder</strong>
+</div>
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Primary">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">◎</span> LeadFinder</div>
+    <nav class="nav">
+      {% for key, label, href, icon in nav %}
+      <a href="{{ href }}" {% if key == active %}aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>{{ label }}</a>
+      {% endfor %}
+    </nav>
+    {% if auth_enabled and current_user %}
+    <div class="userbox"><strong>{{ current_user.name }}</strong><div class="muted small">{{ current_user.email }} · {{ current_user.role }}</div>
+      <button class="btn sm" id="pwBtn" type="button">Change password</button>
+      <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn sm" type="submit">Sign out</button></form></div>
+    {% endif %}
+  </aside>
+  <main class="content" id="main" tabindex="-1">
+    <div class="page-head">
+      <div><h1>{{ title }}</h1><p>{% block subtitle %}{% endblock %}</p></div>
+      <div class="actions">{% block actions %}{% endblock %}</div>
+    </div>
+    {% block body %}{% endblock %}
+  </main>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='js/common.js') }}"></script>
+{% block scripts %}<script src="{{ url_for('static', filename='js/' ~ active ~ '.js') }}"></script>{% endblock %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block subtitle %}Dated tasks with reminders. A follow-up is only completed when you mark it done.{% endblock %}
+{% block actions %}<button class="btn primary" id="newTask">New follow-up</button>{% endblock %}
+{% block body %}
+<div class="tabs" role="tablist" id="viewTabs"></div>
+<section class="card flush">
+  <div class="toolbar"><div class="field"><label for="tf-pri">Priority</label><select id="tf-pri"><option value="">All</option></select></div>
+    <div class="field"><label for="tf-camp">Campaign</label><select id="tf-camp"><option value="">All</option></select></div></div>
+  <div id="taskArea" aria-live="polite">{# JS #}</div>
+</section>
+{% endblock %}

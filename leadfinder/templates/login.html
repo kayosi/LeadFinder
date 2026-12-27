@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>Sign in · LeadFinder</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="auth-page">
+<main class="auth-card card" id="main">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">◎</span> LeadFinder</div>
+  <h1>Sign in</h1>
+  {% if error %}<div class="error-box" role="alert">{{ error }}</div>{% endif %}
+  {% if not any_account %}
+    <div class="notice">No account exists yet. On the server run <code>python manage.py create-user</code> to create the first owner.</div>
+  {% endif %}
+  <form method="post" action="/login" autocomplete="on">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next }}">
+    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required autofocus></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn primary" type="submit" style="width:100%">Sign in</button>
+  </form>
+</main>
+</body>
+</html>

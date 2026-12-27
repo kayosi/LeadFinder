@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block subtitle %}Review, enrich, audit and work every lead: pipeline stage, contacts, interactions and follow-ups.{% endblock %}
+{% block actions %}<button class="btn" id="importBtn" type="button">Import CSV</button>
+<button class="btn" id="dupBtn" type="button">Find duplicates</button>
+<a class="btn" id="exportBtn" href="/export.csv">Export CSV</a>
+<a class="btn" id="exportXlsxBtn" href="/export.xlsx">Export Excel</a>{% endblock %}
+{% block body %}
+<section class="card flush">
+  <form class="toolbar" id="filters" role="search" aria-label="Filter leads">
+    <div class="field grow"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Name, address, niche, notes"></div>
+    <div class="field"><label for="f-status">Stage</label><select id="f-status"><option value="all">All</option></select></div>
+    <div class="field"><label for="f-priority">Priority</label><select id="f-priority"><option value="all">All</option></select></div>
+    <div class="field"><label for="f-web_presence">Web presence</label><select id="f-web_presence"><option value="all">All</option></select></div>
+    <div class="field"><label for="f-website_status">Website</label><select id="f-website_status"><option value="all">All</option><option value="missing">No site or social only</option><option value="no_website">No website</option><option value="social_only">Social only</option><option value="has_website">Has website</option></select></div>
+    <div class="field"><label for="f-campaign_id">Campaign</label><select id="f-campaign_id"><option value="">All</option><option value="none">No campaign</option></select></div>
+    <div class="field"><label for="f-tag">Tag</label><select id="f-tag"><option value="">All</option></select></div>
+    <div class="field"><label for="f-country">Country</label><select id="f-country"><option value="">All</option></select></div>
+    <div class="field"><label for="f-city">City</label><select id="f-city"><option value="">All</option></select></div>
+    <div class="field"><label for="f-niche">Niche</label><select id="f-niche"><option value="">All</option></select></div>
+    <div class="field"><label for="f-min_score">Min score</label><input id="f-min_score" type="number" min="0" max="100" value="0" style="width:90px"></div>
+    <div class="field"><label for="f-sort">Sort by</label><select id="f-sort"><option value="score">Score</option><option value="priority">Priority</option><option value="name">Name</option><option value="created">Newest</option><option value="last_contacted">Last contacted</option><option value="reviews">Reviews</option><option value="status">Stage</option></select></div>
+    <label class="check"><input id="f-with_phone" type="checkbox"> Has contactable phone</label>
+    <label class="check"><input id="f-with_email" type="checkbox"> Has contactable email</label>
+    <div class="field"><label for="savedSel">Saved filters</label><select id="savedSel"><option value="">Choose…</option></select></div>
+    <button type="button" class="btn sm" id="saveFilter">Save current…</button>
+    <button type="button" class="btn sm danger" id="delFilter" hidden>Delete saved</button>
+    <button type="button" class="btn sm" id="clearFilters">Clear</button>
+  </form>
+  <div class="bulk" id="bulkBar" hidden>
+    <strong id="bulkCount"></strong>
+    <select id="bulkStatus" aria-label="Set stage for selected"><option value="">Set stage…</option></select>
+    <select id="bulkPriority" aria-label="Set priority for selected"><option value="">Set priority…</option></select>
+    <select id="bulkCampaign" aria-label="Campaign action for selected"><option value="">Campaign…</option></select>
+    <button class="btn sm" id="bulkTag">Add tag…</button>
+    <button class="btn sm" id="bulkEnrich">Enrich</button>
+    <button class="btn sm" id="bulkAudit">Audit websites</button>
+    <button class="btn sm" id="bulkAnalyze" title="Enrich, audit and score in one go">Analyze all</button>
+    <button class="btn sm" id="bulkExport">Export selected</button>
+    <button class="btn sm danger" id="bulkDelete">Delete…</button>
+    <button class="btn sm ghost" id="bulkClear">Clear selection</button>
+  </div>
+  <div id="jobBox" class="notice" hidden aria-live="polite"></div>
+  <div id="tableArea" aria-live="polite">{# JS #}</div>
+  <div class="pager" id="pager"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/leads.js') }}"></script><script src="{{ url_for('static', filename='js/leads-tools.js') }}"></script>{% endblock %}
